@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TW Auto Trader 戰情看板</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 16px; }
+  .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+  h1 { font-size: 20px; margin: 0 0 6px; color: #38bdf8; }
+  h2 { font-size: 15px; margin: 0 0 10px; color: #94a3b8; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+  .meta { font-size: 12px; color: #64748b; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #334155; color: #f8fafc; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 14px; }
+  .row:last-child { border-bottom: none; }
+  .empty { color: #64748b; font-size: 13px; text-align: center; padding: 10px 0; }
+  .pos-pnl { color: #4ade80; } .neg-pnl { color: #f87171; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>TW Auto Trader</h1>
+    <div class="meta">最後更新：2026-12-17 22:07:12 | 日K基準：2026-12-17</div>
+  </div>
+  <div class="card">
+    <h2>最新推播與狀態</h2>
+    <div id="alerts"><div class="row"><span>2026-12-18_DAILY_SWING_SUMMARY</span><span class="badge">SENT</span></div><div class="row"><span>2026-12-17_DAILY_SWING_SUMMARY</span><span class="badge">SENT</span></div></div>
+  </div>
+  <div class="card">
+    <h2>最新進場計畫</h2>
+    <div id="plans"><div class="empty">目前無新進場計畫</div></div>
+  </div>
+  <div class="card">
+    <h2>近期模擬交易</h2>
+    <div id="trades"><div class="empty">暫無成交紀錄</div></div>
+  </div>
+</body>
+</html>
