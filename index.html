@@ -5,34 +5,283 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TW Auto Trader 戰情看板</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #f1f5f9; margin: 0; padding: 16px; }
-  .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-  h1 { font-size: 20px; margin: 0 0 6px; color: #38bdf8; }
-  h2 { font-size: 15px; margin: 0 0 10px; color: #94a3b8; border-bottom: 1px solid #334155; padding-bottom: 6px; }
-  .meta { font-size: 12px; color: #64748b; }
-  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #334155; color: #f8fafc; }
-  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 14px; }
+  :root {
+    --bg: #0b1120;
+    --card: #162033;
+    --card-sub: #0f172a;
+    --line: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #eab308;
+    --orange: #f97316;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 14px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--accent); letter-spacing: 0.3px; }
+  h2 {
+    font-size: 14px;
+    margin: 0 0 10px;
+    color: #cbd5e1;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .meta { font-size: 12px; color: var(--muted); }
+  .date-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    color: #cbd5e1;
+  }
+  .pill-ok { border-color: rgba(34,197,94,0.45); color: #86efac; background: rgba(20,83,45,0.28); }
+  .pill-danger { border-color: rgba(239,68,68,0.6); color: #fca5a5; background: rgba(127,29,29,0.35); }
+  .lights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (min-width: 560px) {
+    .lights-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .light-box {
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .light-lbl { font-size: 11px; color: var(--muted); }
+  .light-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .tone-ok { border-color: rgba(34,197,94,0.45); color: #86efac; }
+  .tone-warn { border-color: rgba(234,179,8,0.45); color: #fde047; }
+  .tone-orange { border-color: rgba(249,115,22,0.5); color: #fdba74; }
+  .tone-danger { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+  .tone-muted { color: #cbd5e1; }
+  .sizing-bar {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: #e2e8f0;
+  }
+  .alert-banner {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    background: rgba(127,29,29,0.28);
+    border: 1px solid rgba(239,68,68,0.45);
+    color: #fecaca;
+  }
+  .warn-banner {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    background: rgba(113,63,18,0.28);
+    border: 1px solid rgba(234,179,8,0.4);
+    color: #fef08a;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  @media (min-width: 560px) {
+    .stat-row { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat {
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .stat-k { font-size: 11px; color: var(--muted); }
+  .stat-v { font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .style-meta {
+    font-size: 12px;
+    color: #cbd5e1;
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
   .row:last-child { border-bottom: none; }
-  .empty { color: #64748b; font-size: 13px; text-align: center; padding: 10px 0; }
-  .pos-pnl { color: #4ade80; } .neg-pnl { color: #f87171; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #334155;
+    color: #f8fafc;
+    vertical-align: middle;
+  }
+  .badge-dim { background: #1e293b; color: #94a3b8; border: 1px solid var(--line); }
+  .plan-card {
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .plan-card:last-child { margin-bottom: 0; }
+  .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .plan-sym { font-size: 18px; font-weight: 800; color: #f8fafc; margin-right: 4px; }
+  .plan-name { font-size: 14px; color: #cbd5e1; margin-right: 6px; }
+  .score-box { font-size: 20px; font-weight: 800; color: var(--accent); }
+  .score-box small { font-size: 11px; color: var(--muted); margin-left: 2px; }
+  .plan-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .chip { font-size: 11px; padding: 2px 7px; border-radius: 999px; }
+  .chip-hot { background: rgba(249,115,22,0.18); color: #fdba74; border: 1px solid rgba(249,115,22,0.4); }
+  .chip-warn { background: rgba(234,179,8,0.16); color: #fde047; border: 1px solid rgba(234,179,8,0.35); }
+  .chip-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+  .ladder {
+    margin-top: 9px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .ladder-row {
+    display: grid;
+    grid-template-columns: 64px 78px 1fr;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
+    gap: 8px;
+  }
+  .ladder-row:last-child { border-bottom: none; }
+  .ladder-row small { text-align: right; color: var(--muted); font-size: 11.5px; }
+  .ladder-row.tp strong { color: #4ade80; }
+  .ladder-row.entry { background: rgba(56,189,248,0.08); }
+  .ladder-row.entry strong { color: #7dd3fc; }
+  .ladder-row.sl strong { color: #f87171; }
+  .basis-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(30,41,59,0.7);
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+  .basis-box div + div { margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  tr:last-child td { border-bottom: none; }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .empty { color: var(--muted); font-size: 12.5px; text-align: center; padding: 10px 0; }
+  .pos-pnl { color: #4ade80; font-weight: 700; }
+  .neg-pnl { color: #f87171; font-weight: 700; }
+  .sub-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; }
+  .sub-list li { margin-bottom: 3px; }
 </style>
 </head>
 <body>
+<div class="wrap">
   <div class="card">
-    <h1>TW Auto Trader</h1>
-    <div class="meta">最後更新：2026-12-18 21:06:29 | 日K基準：2026-12-18</div>
+    <h1>TW Auto Trader <span class="badge">v6</span></h1>
+    <div class="meta">最後更新：2026-12-19 13:11:26 · 日K基準：2026-12-18</div>
+    <div class="date-bar"><span class="pill pill-ok">同步:OK</span><span class="pill pill-ok">明細:OK</span><span class="pill pill-ok">美股K棒:已收盤</span><span class="pill">股價:2026-12-18</span><span class="pill">融資:2026-12-18</span><span class="pill">期權:2026-12-18</span><span class="pill">美股現貨:2026-12-18</span><span class="pill">亞匯:2026-12-18</span><span class="pill">加密:2026-12-19</span></div>
+    <div class="lights-grid">
+      <div class="light-box tone-ok"><div class="light-lbl">健康度閘門</div><div class="light-val">🟢正常</div></div>
+      <div class="light-box tone-warn"><div class="light-lbl">VIX 四階</div><div class="light-val">🟡注意(17.4)</div></div>
+      <div class="light-box tone-warn"><div class="light-lbl">去槓桿比</div><div class="light-val">🟡中度(1.22)</div></div>
+      <div class="light-box"><div class="light-lbl">資金流向</div><div class="light-val">熱錢分歧觀望</div></div>
+    </div>
+    <div class="sizing-bar">50萬測試本金動態曝險：<b>50%</b>（約 <b>250,000</b> 元） · 單筆縮放 <b>0.50x</b> · 檔數上限 <b>2</b> · 🛡️ ML熔斷(純規則) / 純個股融資為 MI_MARGN 估算</div>
+    <div class="warn-banner"><b>ℹ️ 風控與降級提示：</b>VIX 處於注意區間(17.4)；總經風險偏高(高波動防禦)；散戶期貨偏多過熱(+26.3%)；P/C Ratio 38.0 &lt; 90（選擇權偏空）</div>
   </div>
+
   <div class="card">
-    <h2>最新推播與狀態</h2>
-    <div id="alerts"><div class="row"><span>2026-12-21_DAILY_SWING_SUMMARY</span><span class="badge">SENT</span></div><div class="row"><span>2026-12-18_DAILY_SWING_SUMMARY</span><span class="badge">SENT</span></div><div class="row"><span>2026-12-17_DAILY_SWING_SUMMARY</span><span class="badge">SENT</span></div></div>
+    <h2>盤勢廣度與隔夜催化 <span>健康度 9/9</span></h2>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-k">加權 / 櫃買</div><div class="stat-v">+0.44% / -1.14%</div></div>
+      <div class="stat"><div class="stat-k">上漲家數比</div><div class="stat-v">56.4%</div></div>
+      <div class="stat"><div class="stat-k">外資 / 投信 (億)</div><div class="stat-v">+207.7 / -10.8</div></div>
+      <div class="stat"><div class="stat-k">美股 SOX / NVDA</div><div class="stat-v">+0.14% / +11.75%</div></div>
+    </div>
+    <div class="style-meta">加權-櫃買差：+1.58% · 前20大集中度：44.21% · 風格狀態：正常判讀 · 期權PCR：38.01% · US10Y：4.979%</div>
+    <div class="meta" style="margin-bottom:4px;"><b>強勢次題材 Top 3</b></div>
+    <div class="row"><span>🔥 機器人／自動化 <span class="meta">（漲9/跌0 · 領漲 4562 穎漢）</span></span><span class="pos-pnl">+8.29%</span></div><div class="row"><span>🔥 AI 伺服器 <span class="meta">（漲8/跌2 · 領漲 2382 廣達）</span></span><span class="pos-pnl">+1.78%</span></div><div class="row"><span>🔥 重電與儲能 <span class="meta">（漲7/跌2 · 領漲 1519 華城）</span></span><span class="pos-pnl">+1.28%</span></div>
+    <div class="meta" style="margin:10px 0 4px;"><b>60日實證美股強連動 (已收盤且 r ≥ 0.38 且 |1d| ≥ 1.5%)</b></div>
+    <ul class="sub-list"><li><b>NVDA</b> +11.75% [AI 伺服器／先進封裝] → 2330台積電(r=0.58)、2317鴻海(r=0.54)、2382廣達(r=0.47)</li><li><b>AMD</b> +11.60% [AI 晶片／載板／封測] → 2330台積電(r=0.56)</li><li><b>LITE</b> +10.94% [矽光子／光通訊（CPO）] → 4979華星光(r=0.56)、3163波若威(r=0.54)、3105穩懋(r=0.54)</li><li><b>SMCI</b> +10.42% [AI 機櫃／散熱／電源] → 3324雙鴻(r=0.42)</li><li><b>AVGO</b> +7.87% [AI ASIC／高速傳輸／CCL] → 3443創意(r=0.45)</li><li><b>MU</b> +7.24% [記憶體（DRAM/NAND）] → 2408南亞科(r=0.39)</li></ul>
   </div>
+
   <div class="card">
-    <h2>最新進場計畫</h2>
-    <div id="plans"><div class="empty">目前無新進場計畫</div></div>
+    <h2>波段決策卡片 <span>無最新計畫</span></h2>
+    <div class="empty">目前無符合條件之波段計畫（大盤空頭鎖倉或硬閘門阻斷時保持空手）</div>
   </div>
+
   <div class="card">
-    <h2>近期模擬交易</h2>
-    <div id="trades"><div class="empty">暫無成交紀錄</div></div>
+    <h2>A/B 雙軌影子對照 <span>Baseline 80 vs v4 強化</span></h2>
+    <div class="empty">目前尚無符合條件之 A/B 影子計畫樣本（待大盤回升且硬閘門放行後自動累積）</div>
+    <div class="note">⚠️ 樣本初期僅供前向除錯與邏輯對照觀察，累積足夠交易日與跨盤勢樣本前不作結論推論。</div>
   </div>
+
+  <div class="card">
+    <h2>監控中持倉與 MAE / MFE 遙測 <span>0 檔</span></h2>
+    <div class="empty">目前空手，無監控中持倉</div>
+  </div>
+
+  <div class="card">
+    <h2>近期模擬交易 <span>0 筆</span></h2>
+    <div class="empty">暫無成交紀錄</div>
+  </div>
+
+  <div class="card">
+    <h2>最新推播紀錄 <span>近 5 則</span></h2>
+    <div class="row"><span>2026-12-21_DAILY_SWING_SUMMARY <span class="meta">2026-12-18T22:30</span></span><span class="badge">SENT</span></div><div class="row"><span>2026-12-18_POSTCLOSE_PREVIEW <span class="meta">2026-12-18T22:30</span></span><span class="badge">SENT</span></div><div class="row"><span>2026-12-18_PREMARKET_US_LINKAGE <span class="meta">2026-12-18T22:30</span></span><span class="badge">SENT</span></div><div class="row"><span>2026-12-18_DAILY_SWING_SUMMARY <span class="meta">2026-12-17T21:23</span></span><span class="badge">SENT</span></div><div class="row"><span>2026-12-17_DAILY_SWING_SUMMARY <span class="meta">2026-12-16T22:57</span></span><span class="badge">SENT</span></div>
+  </div>
+
+  <div class="card">
+    <h2>傳統計畫紀錄 (trade_plans)</h2>
+    <div class="empty">目前無新進場計畫</div>
+  </div>
+</div>
 </body>
 </html>

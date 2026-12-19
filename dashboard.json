@@ -1,11 +1,21 @@
 {
-  "updated_at": "2026-12-18 21:06:29",
+  "updated_at": "2026-12-19 13:11:26",
   "sync_date": "2026-12-18",
   "alerts": [
     {
       "event": "2026-12-21_DAILY_SWING_SUMMARY",
       "status": "SENT",
-      "time": "2026-12-18T21:06:20"
+      "time": "2026-12-18T22:30:42"
+    },
+    {
+      "event": "2026-12-18_POSTCLOSE_PREVIEW",
+      "status": "SENT",
+      "time": "2026-12-18T22:30:29"
+    },
+    {
+      "event": "2026-12-18_PREMARKET_US_LINKAGE",
+      "status": "SENT",
+      "time": "2026-12-18T22:30:20"
     },
     {
       "event": "2026-12-18_DAILY_SWING_SUMMARY",
@@ -19,5 +29,253 @@
     }
   ],
   "plans": [],
-  "trades": []
+  "trades": [],
+  "v4": {
+    "schema_version": "v6",
+    "dates_in_sync": true,
+    "details_in_sync": true,
+    "details_twse_latest_date": "2026-12-18",
+    "details_tpex_latest_date": "2026-12-18",
+    "details_stale_samples": [],
+    "stocks_stale_vs_index": false,
+    "us_bars_closed_only": true,
+    "timestamps": {
+      "stocks_date": "2026-12-18",
+      "credit_date": "2026-12-18",
+      "taifex_deriv_date": "2026-12-18",
+      "us_macro_date": "2026-12-18",
+      "us_equity_date": "2026-12-18",
+      "asia_fx_date": "2026-12-18",
+      "crypto_date": "2026-12-19",
+      "taiex_index_date": "2026-12-18",
+      "tpex_index_date": "2026-12-18",
+      "taiex_quote_date": "2026-12-18",
+      "us_tw_linkage_date": "2026-12-17",
+      "market_generated_at": "2026-12-19T09:34:57+08:00"
+    },
+    "lights": {
+      "health_light": "🟢正常",
+      "health_cls": "tone-ok",
+      "vix_light": "🟡注意(17.4)",
+      "vix_cls": "tone-warn",
+      "delev_light": "🟡中度(1.22)",
+      "delev_cls": "tone-warn",
+      "hot_money_tag": "熱錢分歧觀望",
+      "exposure_cap": 0.5,
+      "risk_scale": 0.5,
+      "max_positions_cap": 2,
+      "max_deploy_twd": 250000,
+      "smallcap_throttle": false,
+      "ml_cb_active": true,
+      "regime_tag": "HALF_DEFENSE",
+      "reasons": [
+        "VIX 處於注意區間(17.4)",
+        "總經風險偏高(高波動防禦)",
+        "散戶期貨偏多過熱(+26.3%)",
+        "P/C Ratio 38.0 < 90（選擇權偏空）"
+      ],
+      "block_new_buys": false,
+      "style_status": "正常判讀"
+    },
+    "market": {
+      "taiex_chg_pct": 0.44,
+      "tpex_chg_pct": -1.14,
+      "taiex_vs_tpex_diff_pct": 1.58,
+      "up_ratio_pct": 56.4,
+      "top20_concentration_pct": 44.21,
+      "index_style_date": "2026-12-18",
+      "index_dates_aligned": true,
+      "capital_flow_aligned": true,
+      "foreign_spot_bil": 207.71,
+      "trust_spot_bil": -10.82,
+      "foreign_futures_net": -104631,
+      "pc_ratio": 38.01,
+      "us_10y": 4.979,
+      "sox_chg_1d_pct": 0.14,
+      "nvda_chg_1d_pct": 11.75,
+      "us_vix": 17.39,
+      "us_vix_tier": "注意",
+      "deleverage_ratio_low": 1.22,
+      "ex_etf_is_est": true
+    },
+    "hot_themes_top3": [
+      {
+        "theme": "機器人／自動化",
+        "avg_chg_pct": 8.29,
+        "trade_val_bil": 217.6,
+        "up_cnt": 9,
+        "down_cnt": 0,
+        "count": 9,
+        "leader_code": "4562",
+        "leader_name": "穎漢",
+        "leader_chg_pct": 9.98,
+        "codes": [
+          "2049",
+          "1590",
+          "2359",
+          "2464",
+          "4576",
+          "4562",
+          "6188",
+          "2365",
+          "8374"
+        ]
+      },
+      {
+        "theme": "AI 伺服器",
+        "avg_chg_pct": 1.78,
+        "trade_val_bil": 840.6,
+        "up_cnt": 8,
+        "down_cnt": 2,
+        "count": 10,
+        "leader_code": "2382",
+        "leader_name": "廣達",
+        "leader_chg_pct": 3.88,
+        "codes": [
+          "2317",
+          "2382",
+          "3231",
+          "6669",
+          "2356",
+          "2376",
+          "2301",
+          "2308",
+          "2357",
+          "3706"
+        ]
+      },
+      {
+        "theme": "重電與儲能",
+        "avg_chg_pct": 1.28,
+        "trade_val_bil": 55.9,
+        "up_cnt": 7,
+        "down_cnt": 2,
+        "count": 9,
+        "leader_code": "1519",
+        "leader_name": "華城",
+        "leader_chg_pct": 5.65,
+        "codes": [
+          "1519",
+          "1513",
+          "1514",
+          "1503",
+          "1609",
+          "1605",
+          "9958",
+          "1504",
+          "2371"
+        ]
+      }
+    ],
+    "strong_us_catalysts": [
+      {
+        "us_symbol": "NVDA",
+        "theme": "AI 伺服器／先進封裝",
+        "us_chg_1d_pct": 11.75,
+        "tw_stocks": [
+          {
+            "symbol": "2330",
+            "name": "台積電",
+            "corr_60d": 0.58
+          },
+          {
+            "symbol": "2317",
+            "name": "鴻海",
+            "corr_60d": 0.54
+          },
+          {
+            "symbol": "2382",
+            "name": "廣達",
+            "corr_60d": 0.47
+          },
+          {
+            "symbol": "3231",
+            "name": "緯創",
+            "corr_60d": 0.45
+          }
+        ]
+      },
+      {
+        "us_symbol": "AMD",
+        "theme": "AI 晶片／載板／封測",
+        "us_chg_1d_pct": 11.6,
+        "tw_stocks": [
+          {
+            "symbol": "2330",
+            "name": "台積電",
+            "corr_60d": 0.56
+          }
+        ]
+      },
+      {
+        "us_symbol": "LITE",
+        "theme": "矽光子／光通訊（CPO）",
+        "us_chg_1d_pct": 10.94,
+        "tw_stocks": [
+          {
+            "symbol": "4979",
+            "name": "華星光",
+            "corr_60d": 0.56
+          },
+          {
+            "symbol": "3163",
+            "name": "波若威",
+            "corr_60d": 0.54
+          },
+          {
+            "symbol": "3105",
+            "name": "穩懋",
+            "corr_60d": 0.54
+          },
+          {
+            "symbol": "3363",
+            "name": "上詮",
+            "corr_60d": 0.51
+          }
+        ]
+      },
+      {
+        "us_symbol": "SMCI",
+        "theme": "AI 機櫃／散熱／電源",
+        "us_chg_1d_pct": 10.42,
+        "tw_stocks": [
+          {
+            "symbol": "3324",
+            "name": "雙鴻",
+            "corr_60d": 0.42
+          }
+        ]
+      },
+      {
+        "us_symbol": "AVGO",
+        "theme": "AI ASIC／高速傳輸／CCL",
+        "us_chg_1d_pct": 7.87,
+        "tw_stocks": [
+          {
+            "symbol": "3443",
+            "name": "創意",
+            "corr_60d": 0.45
+          }
+        ]
+      },
+      {
+        "us_symbol": "MU",
+        "theme": "記憶體（DRAM/NAND）",
+        "us_chg_1d_pct": 7.24,
+        "tw_stocks": [
+          {
+            "symbol": "2408",
+            "name": "南亞科",
+            "corr_60d": 0.39
+          }
+        ]
+      }
+    ],
+    "latest_v4_valid_date": "",
+    "v4_plans": [],
+    "ab_stats": [],
+    "ab_recent_dates": [],
+    "positions": [],
+    "premarket_regime_tag": "HALF_DEFENSE"
+  }
 }
