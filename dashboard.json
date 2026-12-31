@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-29 21:21:58",
-  "sync_date": "2026-12-29",
+  "updated_at": "2026-12-31 21:45:39",
+  "sync_date": "2026-12-31",
   "alerts": [
+    {
+      "event": "2027-01-04_DAILY_SWING_SUMMARY",
+      "status": "SENT",
+      "time": "2026-12-31T21:45:37"
+    },
+    {
+      "event": "2026-12-30_PREMARKET_US_LINKAGE",
+      "status": "SENT",
+      "time": "2026-12-30T08:45:44"
+    },
     {
       "event": "2026-12-30_DAILY_SWING_SUMMARY",
       "status": "SENT",
@@ -31,16 +41,6 @@
       "event": "2026-12-21_PREMARKET_US_LINKAGE",
       "status": "SENT",
       "time": "2026-12-21T08:58:45"
-    },
-    {
-      "event": "2026-12-21_DAILY_SWING_SUMMARY",
-      "status": "SENT",
-      "time": "2026-12-18T22:30:42"
-    },
-    {
-      "event": "2026-12-18_POSTCLOSE_PREVIEW",
-      "status": "SENT",
-      "time": "2026-12-18T22:30:29"
     }
   ],
   "plans": [],
@@ -49,33 +49,33 @@
     "schema_version": "v7",
     "dates_in_sync": true,
     "details_in_sync": true,
-    "details_twse_latest_date": "2026-12-29",
-    "details_tpex_latest_date": "2026-12-29",
+    "details_twse_latest_date": "2026-12-31",
+    "details_tpex_latest_date": "2026-12-31",
     "details_stale_samples": [],
     "stocks_stale_vs_index": false,
     "us_bars_closed_only": true,
     "timestamps": {
-      "stocks_date": "2026-12-29",
-      "credit_date": "2026-12-28",
-      "taifex_deriv_date": "2026-12-29",
-      "us_macro_date": "2026-12-28",
-      "us_equity_date": "2026-12-28",
-      "asia_fx_date": "2026-12-29",
-      "crypto_date": "2026-12-29",
-      "taiex_index_date": "2026-12-29",
-      "tpex_index_date": "2026-12-29",
-      "taiex_quote_date": "2026-12-29",
-      "us_tw_linkage_date": "2026-12-28",
-      "market_generated_at": "2026-12-29T16:52:15+08:00"
+      "stocks_date": "2026-12-31",
+      "credit_date": "2026-12-30",
+      "taifex_deriv_date": "2026-12-31",
+      "us_macro_date": "2026-12-30",
+      "us_equity_date": "2026-12-30",
+      "asia_fx_date": "2026-12-30",
+      "crypto_date": "2026-12-31",
+      "taiex_index_date": "2026-12-31",
+      "tpex_index_date": "2026-12-31",
+      "taiex_quote_date": "2026-12-31",
+      "us_tw_linkage_date": "2026-12-30",
+      "market_generated_at": "2026-12-31T17:40:38+08:00"
     },
     "lights": {
       "health_light": "🟢正常",
       "health_cls": "tone-ok",
-      "vix_light": "🔵注意(15.4)",
+      "vix_light": "🔵注意(16.8)",
       "vix_cls": "tone-muted",
-      "delev_light": "🟡中度(1.24)",
+      "delev_light": "🟡中度(1.23)",
       "delev_cls": "tone-warn",
-      "hot_money_tag": "熱錢分歧觀望",
+      "hot_money_tag": "外資熱錢偏撤出",
       "exposure_cap": 1.0,
       "risk_scale": 1.0,
       "max_positions_cap": 4,
@@ -84,134 +84,131 @@
       "ml_cb_active": true,
       "regime_tag": "BULL_FULL",
       "reasons": [
-        "P/C Ratio 63.8% < 85% (+1)",
-        "散戶期貨多空比過熱（小台=26.44, 微台=17.05 > +20%）(+1)"
+        "P/C Ratio 54.1% < 85% (+1)",
+        "散戶期貨多空比過熱（小台=27.79, 微台=24.71 > +20%）(+1)"
       ],
       "block_new_buys": false,
       "style_status": "正常判讀"
     },
     "market": {
-      "taiex_chg_pct": 2.39,
-      "tpex_chg_pct": 4.11,
-      "taiex_vs_tpex_diff_pct": -1.72,
-      "up_ratio_pct": 80.7,
-      "top20_concentration_pct": 37.31,
-      "index_style_date": "2026-12-29",
+      "taiex_chg_pct": -0.62,
+      "tpex_chg_pct": 0.75,
+      "taiex_vs_tpex_diff_pct": -1.37,
+      "up_ratio_pct": 60.2,
+      "top20_concentration_pct": 36.36,
+      "index_style_date": "2026-12-31",
       "index_dates_aligned": true,
       "capital_flow_aligned": true,
-      "foreign_spot_bil": 224.44,
-      "trust_spot_bil": 80.55,
-      "foreign_futures_net": -101994,
-      "pc_ratio": 63.76,
-      "us_10y": 5.036,
-      "sox_chg_1d_pct": 0.84,
-      "nvda_chg_1d_pct": 0.01,
-      "us_vix": 15.43,
+      "foreign_spot_bil": -214.71,
+      "trust_spot_bil": -18.74,
+      "foreign_futures_net": -102910,
+      "pc_ratio": 54.12,
+      "us_10y": 5.056,
+      "sox_chg_1d_pct": -1.49,
+      "nvda_chg_1d_pct": -2.46,
+      "us_vix": 16.82,
       "us_vix_tier": "注意",
-      "deleverage_ratio_low": 1.24,
+      "deleverage_ratio_low": 1.23,
       "ex_etf_is_est": true
     },
     "hot_themes_top3": [
       {
-        "theme": "矽光子／光通訊",
-        "avg_chg_pct": 9.17,
-        "trade_val_bil": 361.9,
+        "theme": "軟體／雲端／資安",
+        "avg_chg_pct": 6.5,
+        "trade_val_bil": 306.6,
+        "up_cnt": 12,
+        "down_cnt": 0,
+        "count": 12,
+        "leader_code": "2471",
+        "leader_name": "資通",
+        "leader_chg_pct": 9.95,
+        "codes": [
+          "2471",
+          "2480",
+          "6214",
+          "3029",
+          "6690",
+          "7765",
+          "2453",
+          "6140",
+          "8099",
+          "6148",
+          "3147",
+          "6245"
+        ]
+      },
+      {
+        "theme": "國防軍工／航太",
+        "avg_chg_pct": 5.11,
+        "trade_val_bil": 33.6,
         "up_cnt": 10,
         "down_cnt": 0,
         "count": 10,
-        "leader_code": "3163",
-        "leader_name": "波若威",
+        "leader_code": "4541",
+        "leader_name": "晟田",
         "leader_chg_pct": 9.91,
         "codes": [
-          "3081",
-          "4979",
-          "3163",
-          "3363",
-          "6442",
-          "3450",
-          "4908",
-          "3234",
-          "2455",
-          "3105"
+          "2634",
+          "8033",
+          "2208",
+          "2645",
+          "5222",
+          "8222",
+          "4541",
+          "3004",
+          "6829",
+          "4572"
         ]
       },
       {
-        "theme": "矽晶圓／化合物",
-        "avg_chg_pct": 7.69,
-        "trade_val_bil": 80.5,
-        "up_cnt": 6,
-        "down_cnt": 0,
-        "count": 7,
-        "leader_code": "3016",
-        "leader_name": "嘉晶",
-        "leader_chg_pct": 9.96,
+        "theme": "生技新藥／醫材",
+        "avg_chg_pct": 3.64,
+        "trade_val_bil": 55.2,
+        "up_cnt": 9,
+        "down_cnt": 1,
+        "count": 10,
+        "leader_code": "4147",
+        "leader_name": "中裕",
+        "leader_chg_pct": 9.87,
         "codes": [
-          "6488",
-          "5483",
-          "3532",
-          "6182",
-          "3707",
-          "3016",
-          "5347"
-        ]
-      },
-      {
-        "theme": "CCL／PCB／載板",
-        "avg_chg_pct": 7.32,
-        "trade_val_bil": 756.2,
-        "up_cnt": 11,
-        "down_cnt": 0,
-        "count": 11,
-        "leader_code": "3189",
-        "leader_name": "景碩",
-        "leader_chg_pct": 9.97,
-        "codes": [
-          "2383",
-          "2368",
-          "6274",
-          "6213",
-          "3037",
-          "3189",
-          "8046",
-          "2313",
-          "4958",
-          "8358",
-          "5469"
+          "6446",
+          "6472",
+          "1795",
+          "4743",
+          "4147",
+          "6589",
+          "4746",
+          "4123",
+          "6782",
+          "4105"
         ]
       }
     ],
     "strong_us_catalysts": [
       {
-        "us_symbol": "ASML",
-        "theme": "半導體設備／材料",
-        "us_chg_1d_pct": 4.28,
+        "us_symbol": "NVDA",
+        "theme": "AI 伺服器／先進封裝",
+        "us_chg_1d_pct": -2.46,
         "tw_stocks": [
           {
-            "symbol": "3583",
-            "name": "辛耘",
-            "corr_60d": 0.45
+            "symbol": "2330",
+            "name": "台積電",
+            "corr_60d": 0.59
           },
           {
-            "symbol": "6187",
-            "name": "萬潤",
-            "corr_60d": 0.4
+            "symbol": "2317",
+            "name": "鴻海",
+            "corr_60d": 0.55
           },
           {
-            "symbol": "6488",
-            "name": "環球晶",
-            "corr_60d": 0.38
-          }
-        ]
-      },
-      {
-        "us_symbol": "SMCI",
-        "theme": "AI 機櫃／散熱／電源",
-        "us_chg_1d_pct": -3.43,
-        "tw_stocks": [
+            "symbol": "2382",
+            "name": "廣達",
+            "corr_60d": 0.47
+          },
           {
-            "symbol": "3324",
-            "name": "雙鴻",
-            "corr_60d": 0.41
+            "symbol": "3231",
+            "name": "緯創",
+            "corr_60d": 0.46
           }
         ]
       }
